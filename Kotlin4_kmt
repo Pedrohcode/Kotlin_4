@@ -1,0 +1,78 @@
+fun main() {
+
+        //lista
+        val estudantes = mutableListOf<String>()
+
+        //enquanto for verdadeiro
+        while (true) {
+            print("Digite o nome do estudante ou PARE para encerrar: ")
+            val nome = readLine()?.trim() ?: ""
+
+            if (nome.equals("PARE", ignoreCase = true)) {
+                break
+            }
+
+            if (nome.isNotEmpty()) {
+                estudantes.add(nome)
+            }
+        }
+
+        println("\nQuantidade de estudantes cadastrados: ${estudantes.size}")
+        println("Lista de estudantes:")
+        for (estudante in estudantes) {
+            println("- $estudante")
+        }
+
+------------------------------------------------------------------------------------------------------------------------------
+
+fun main() {
+
+    //Lista de planetas
+    val planetas = arrayOf("Terra", "Marte", "Plutão", "Vênus", "Júpiter", "Saturno")
+
+    print("Digite um planeta: ")
+    val planet = readLine() ?: ""
+
+  
+    for (planeta in planetas) {
+        if (planeta == planet) {
+            println("O planeta $planet está na lista!")
+            return
+        }
+    }
+
+    println("O planeta $planet NÃO está na lista!")
+}
+
+}
+
+------------------------------------------------------------------------------------------------------------------------------
+
+fun main () {
+
+    //var frutas = listOf<>()
+    var frutas = mutableListOf<String>("maçã", "morango", "amora", "banana", "melão", "manga", "laranja",
+        "uva", "mirtilo", "ananas" )
+
+    while (frutas.isNotEmpty()) {
+        println("Digite o nome de uma fruta: ")
+
+        var busca = readlnOrNull()?.trim()?.lowercase()
+
+        if (frutas.contains(busca)) {
+            println("Sim, a fruta está AQUI!")
+            println(frutas)
+            frutas.remove(busca)
+            println(frutas)
+            println("Fruta removida!")
+        }
+
+        else  {
+            println("Fruta indisponivel. Tente novamente!") }
+
+        if (busca == "todas") {
+            println(frutas)
+            frutas.clear()
+            println("sem frutas") }
+    }
+}
